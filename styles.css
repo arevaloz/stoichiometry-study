@@ -659,8 +659,9 @@ body.mode-pictures .status-row .deck-label {
 
 .aydin-stage {
   width: min(34rem, 100%);
-  gap: clamp(0.7rem, 1.8vh, 1.2rem);
+  gap: clamp(0.55rem, 1.4vh, 1rem);
   justify-content: center;
+  max-height: 100%;
 }
 
 .aydin-title {
@@ -675,7 +676,7 @@ body.mode-pictures .status-row .deck-label {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: clamp(0.55rem, 1.8vh, 1.15rem);
-  width: min(100%, calc(((100dvh - 13.25rem) / 3) * 2 + 1.15rem));
+  width: min(100%, calc(((100dvh - 14.85rem) / 3) * 2 + 1.15rem));
 }
 
 .aydin-circle {
