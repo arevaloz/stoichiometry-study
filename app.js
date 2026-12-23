@@ -617,22 +617,21 @@ const aydinColors = [
 
 let currentMode = "flashcards";
 let currentSection = "stoich";
-let lastChemSection = "stoich";
 let currentDeck = "compounds";
 let index = 0;
 let showingBack = false;
 let order = [];
 let pictureIndex = 0;
-let aydinOrder = aydinColors.map((color) => color.name);
+let aydinColorName = aydinColors[Math.floor(Math.random() * aydinColors.length)].name;
 
 const modeSelect = document.getElementById("modeSelect");
 const modePicker = document.getElementById("modePicker");
 const brandLabel = document.getElementById("brandLabel");
-const aydinBackBtn = document.getElementById("aydinBackBtn");
 const flashcardsPanel = document.getElementById("flashcardsPanel");
 const picturesPanel = document.getElementById("picturesPanel");
 const aydinPanel = document.getElementById("aydinPanel");
-const aydinGrid = document.getElementById("aydinGrid");
+const aydinCircle = document.getElementById("aydinCircle");
+const aydinColorNameEl = document.getElementById("aydinColorName");
 const aydinRandomizeBtn = document.getElementById("aydinRandomizeBtn");
 const statusRow = document.querySelector(".status-row");
 const signature = document.querySelector(".signature");
@@ -742,50 +741,28 @@ function renderPictures() {
   }
 }
 
-function sameOrder(left, right) {
-  return left.length === right.length && left.every((value, i) => value === right[i]);
-}
-
 function aydinColorByName(name) {
   return aydinColors.find((color) => color.name === name);
 }
 
 function renderAydin() {
-  aydinGrid.replaceChildren();
-  aydinOrder.forEach((name) => {
-    const color = aydinColorByName(name);
-    const circle = document.createElement("div");
-    circle.className = `aydin-circle aydin-circle-${color.name}`;
-    circle.style.background = color.fill;
-    circle.style.color = color.ink;
-    circle.setAttribute("role", "img");
-    circle.setAttribute("aria-label", color.name);
-
-    const label = document.createElement("span");
-    label.className = "aydin-circle-label";
-    label.textContent = color.name;
-    circle.append(label);
-    aydinGrid.append(circle);
-  });
+  const color = aydinColorByName(aydinColorName);
+  aydinCircle.style.background = color.fill;
+  aydinCircle.style.color = color.ink;
+  aydinCircle.setAttribute("aria-label", color.name);
+  aydinColorNameEl.textContent = color.name;
 }
 
 function randomizeAydin() {
-  const names = aydinColors.map((color) => color.name);
-  let next = shuffle(names);
-  let attempts = 0;
-  while (sameOrder(next, aydinOrder) && attempts < 24) {
-    next = shuffle(names);
-    attempts += 1;
-  }
-  if (sameOrder(next, aydinOrder)) {
-    next = [...aydinOrder.slice(1), aydinOrder[0]];
-  }
-  aydinOrder = next;
+  const others = aydinColors
+    .map((color) => color.name)
+    .filter((name) => name !== aydinColorName);
+  aydinColorName = others[Math.floor(Math.random() * others.length)];
   renderAydin();
 }
 
 function render() {
-  if (currentSection === "aydin") {
+  if (currentMode === "aydin") {
     renderAydin();
     return;
   }
@@ -841,11 +818,10 @@ function setDeck(name) {
 function setAydinMode(active) {
   document.body.classList.toggle("mode-aydin", active);
   aydinPanel.hidden = !active;
-  modePicker.hidden = active;
-  brandLabel.hidden = active;
-  aydinBackBtn.hidden = !active;
   statusRow.hidden = active;
   signature.hidden = active;
+  modePicker.hidden = false;
+  brandLabel.hidden = false;
   if (active) {
     flashcardsPanel.hidden = true;
     picturesPanel.hidden = true;
@@ -862,13 +838,12 @@ function setSection(name) {
     btn.classList.toggle("active", btn.dataset.section === name);
   });
 
-  if (name === "aydin") {
+  if (currentMode === "aydin") {
     setAydinMode(true);
     render();
     return;
   }
 
-  lastChemSection = name;
   setAydinMode(false);
   const section = sections[name];
 
@@ -889,9 +864,13 @@ function setSection(name) {
 function setMode(mode) {
   currentMode = mode;
   modeSelect.value = mode;
-  if (currentSection === "aydin") {
+
+  if (mode === "aydin") {
+    setAydinMode(true);
+    render();
     return;
   }
+
   flashcardsPanel.hidden = mode !== "flashcards";
   picturesPanel.hidden = mode !== "pictures";
   document.body.classList.toggle("mode-pictures", mode === "pictures");
@@ -914,10 +893,9 @@ document.querySelectorAll(".deck").forEach((btn) => {
 });
 
 aydinRandomizeBtn.addEventListener("click", randomizeAydin);
-aydinBackBtn.addEventListener("click", () => setSection(lastChemSection));
 
 document.addEventListener("keydown", (event) => {
-  if (currentSection === "aydin") {
+  if (currentMode === "aydin") {
     return;
   }
 
