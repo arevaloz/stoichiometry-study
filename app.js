@@ -815,6 +815,16 @@ function setDeck(name) {
   render();
 }
 
+function resetPageScroll() {
+  window.scrollTo(0, 0);
+  document.documentElement.scrollTop = 0;
+  document.body.scrollTop = 0;
+  const shell = document.querySelector(".shell");
+  if (shell) {
+    shell.scrollTop = 0;
+  }
+}
+
 function setAydinMode(active) {
   document.body.classList.toggle("mode-aydin", active);
   aydinPanel.hidden = !active;
@@ -841,6 +851,7 @@ function setSection(name) {
   if (currentMode === "aydin") {
     setAydinMode(true);
     render();
+    resetPageScroll();
     return;
   }
 
@@ -859,6 +870,7 @@ function setSection(name) {
   } else {
     render();
   }
+  resetPageScroll();
 }
 
 function setMode(mode) {
@@ -868,6 +880,7 @@ function setMode(mode) {
   if (mode === "aydin") {
     setAydinMode(true);
     render();
+    resetPageScroll();
     return;
   }
 
@@ -882,7 +895,11 @@ againBtn.addEventListener("click", () => nextCard(false));
 gotItBtn.addEventListener("click", () => nextCard(true));
 prevPicBtn.addEventListener("click", () => stepPicture(-1));
 nextPicBtn.addEventListener("click", () => stepPicture(1));
-modeSelect.addEventListener("change", (event) => setMode(event.target.value));
+modeSelect.addEventListener("change", (event) => {
+  setMode(event.target.value);
+  modeSelect.blur();
+  resetPageScroll();
+});
 
 document.querySelectorAll(".side-tab").forEach((btn) => {
   btn.addEventListener("click", () => setSection(btn.dataset.section));
