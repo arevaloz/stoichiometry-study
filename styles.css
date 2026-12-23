@@ -621,6 +621,130 @@ body.mode-pictures .status-row .deck-label {
   line-height: 1;
 }
 
+.brand[hidden],
+.mode-picker[hidden],
+.status-row[hidden],
+.signature[hidden],
+.aydin-back[hidden] {
+  display: none;
+}
+
+.aydin-back {
+  border: 1px solid rgba(26, 42, 40, 0.16);
+  background: #ffffff;
+  color: #1a2a28;
+  border-radius: 999px;
+  padding: 0.7rem 1.1rem;
+  min-height: 44px;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.aydin-back:focus-visible {
+  outline: 3px solid #2563eb;
+  outline-offset: 2px;
+}
+
+.side-tab-aydin.active {
+  background: #fff4c8;
+  color: #1a2a28;
+}
+
+.aydin-stage {
+  width: min(34rem, 100%);
+  gap: 1.35rem;
+}
+
+.aydin-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 5vw, 2.4rem);
+  font-weight: 700;
+  color: #1a2a28;
+}
+
+.aydin-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(0.85rem, 3vw, 1.35rem);
+  width: 100%;
+}
+
+.aydin-circle {
+  aspect-ratio: 1;
+  width: 100%;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 10px 24px rgba(26, 42, 40, 0.16);
+}
+
+.aydin-circle-label {
+  font-family: var(--font-body);
+  font-size: clamp(1.35rem, 5.4vw, 2rem);
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  line-height: 1;
+  text-align: center;
+}
+
+.aydin-randomize {
+  width: min(18rem, 100%);
+  border: none;
+  border-radius: 999px;
+  padding: 1rem 1.4rem;
+  min-height: 56px;
+  background: #1a2a28;
+  color: #ffffff;
+  font: inherit;
+  font-size: 1.2rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.aydin-randomize:hover {
+  background: #243834;
+}
+
+.aydin-randomize:focus-visible {
+  outline: 3px solid #2563eb;
+  outline-offset: 3px;
+}
+
+body.mode-aydin {
+  color: #1a2a28;
+  background: #fff8ef;
+}
+
+body.mode-aydin .atmosphere {
+  background:
+    radial-gradient(ellipse 70% 45% at 10% -10%, #ffe9a8 0%, transparent 55%),
+    radial-gradient(ellipse 55% 40% at 100% 0%, #cfe4ff 0%, transparent 50%),
+    linear-gradient(180deg, #fffdf8 0%, #fff4e4 100%);
+}
+
+body.mode-aydin .mascots,
+body.mode-aydin .side-tab:not(.side-tab-aydin) {
+  display: none;
+}
+
+body.mode-aydin .shell {
+  grid-template-columns: 1fr;
+}
+
+body.mode-aydin .side-tabs {
+  flex-direction: row;
+  justify-content: center;
+  position: static;
+}
+
+body.mode-aydin .side-tab-aydin {
+  min-width: 7.5rem;
+  text-align: center;
+}
+
 @media (max-width: 720px) {
   .mascot {
     width: clamp(2.1rem, 9vw, 3rem);
@@ -679,5 +803,15 @@ body.mode-pictures .status-row .deck-label {
 
   .card {
     padding: 1.5rem 1.25rem;
+  }
+
+  body.mode-aydin .app-bar {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .aydin-circle-label {
+    font-size: clamp(1.2rem, 7vw, 1.7rem);
   }
 }

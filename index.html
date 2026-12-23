@@ -43,8 +43,11 @@
     </div>
 
     <header class="app-bar">
-      <p class="brand">Chem Study</p>
-      <label class="mode-picker">
+      <p class="brand" id="brandLabel">Chem Study</p>
+      <button type="button" class="aydin-back" id="aydinBackBtn" hidden>
+        Chem Study
+      </button>
+      <label class="mode-picker" id="modePicker">
         <span class="mode-picker-label">Mode</span>
         <select id="modeSelect" aria-label="Choose Flashcards or Pictures">
           <option value="flashcards">Flashcards</option>
@@ -63,6 +66,9 @@
         </button>
         <button type="button" class="side-tab" data-section="ch7">
           Ch 7
+        </button>
+        <button type="button" class="side-tab side-tab-aydin" data-section="aydin">
+          Aydin
         </button>
       </nav>
 
@@ -126,6 +132,16 @@
               <button type="button" class="btn again" id="prevPicBtn">Previous</button>
               <button type="button" class="btn got-it" id="nextPicBtn">Next</button>
             </div>
+          </main>
+        </section>
+
+        <section class="mode-panel aydin-panel" id="aydinPanel" hidden>
+          <main class="stage aydin-stage">
+            <h1 class="aydin-title">Colors</h1>
+            <div class="aydin-grid" id="aydinGrid" aria-live="polite"></div>
+            <button type="button" class="aydin-randomize" id="aydinRandomizeBtn">
+              Randomize
+            </button>
           </main>
         </section>
 
